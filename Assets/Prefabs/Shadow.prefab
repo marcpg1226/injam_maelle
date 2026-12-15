@@ -443,7 +443,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8880989440007667445, guid: de63591d188b4884aa97cc19fda2d61c, type: 3}
+  m_Sprite: {fileID: 1317074581900679601, guid: 1912db6ceb015264488a8ef1ab61509d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -531,13 +531,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowManager
   target: {fileID: 0}
-  targetSprite: {fileID: 0}
   bubble: {fileID: 2040640452762776609}
   delaySeconds: 1
-  catchUpMargin: 5
+  shadowSpeed: 10
+  minRecordDistance: 0.02
   spawnDuration: 1
-  chaseMultiplier: 1.5
-  chaseGapSeconds: 1
   DeatchAudio: {fileID: 8300000, guid: 438d5b59906dfbe47ba498ca02b2a494, type: 3}
 --- !u!95 &7830866203424799611
 Animator:
