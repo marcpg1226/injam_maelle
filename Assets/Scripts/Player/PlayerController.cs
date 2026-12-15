@@ -15,6 +15,7 @@ public class BasePlayer : MonoBehaviour
 
     // -- STATE
     public bool isGround { get; private set; }
+    public float speedMult { get; set; }
     private bool isTouchingWall;
     private int wallSide;  // -1 = pared a la izquierda, 1 = pared a la derecha
     private bool isWallSliding;
@@ -35,6 +36,7 @@ public class BasePlayer : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        speedMult = 1;
     }
 
     void Update() 
@@ -148,7 +150,7 @@ public class BasePlayer : MonoBehaviour
 
     private void CalculateMoveSpeed(Vector2 playerInput)
     {
-        float targetSpeed = playerInput.x * data.maxSpeed;
+        float targetSpeed = playerInput.x * data.maxSpeed * speedMult;
         float speedDif = targetSpeed - rb.linearVelocity.x;
         float accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? data.acceleration : data.deceleration;
         float movement = speedDif * accelRate;

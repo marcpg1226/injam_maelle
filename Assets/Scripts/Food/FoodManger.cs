@@ -11,15 +11,17 @@ public class FoodManger : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            AudioManager.Instance.PlaySFX(foodClip);
-            StartCoroutine(StunCooldownRoutine(GetComponent<BasePlayer>()));
+            //AudioManager.Instance.PlaySFX(foodClip);
+            StartCoroutine(StunCooldownRoutine(collision.GetComponent<BasePlayer>()));
         }
     }
 
     private IEnumerator StunCooldownRoutine(BasePlayer player) 
     {
-        player.rb.linearVelocityX *= data.speedMult;
+        player.rb.linearVelocityX = 0;
+        player.speedMult = data.speedMult;
+        Debug.LogWarning("SpeedMult: " + player.speedMult);
         yield return new WaitForSeconds(data.stunSeconds);
-        //player.rb.linearVelocityX = player
+        player.speedMult = 1;
     }
 }   
