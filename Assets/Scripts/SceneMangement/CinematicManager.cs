@@ -7,7 +7,7 @@ public class CinematicManager : MonoBehaviour
 
     void Start() 
     {
-        StartCoroutine(CinematicRoutine()); 
+        StartCoroutine(CinematicRoutine());
     }
 
     private IEnumerator CinematicRoutine()

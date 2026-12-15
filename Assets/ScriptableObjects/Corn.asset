@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TypeOfFood
   sprite: {fileID: 0}
   stunSeconds: 2
-  speedMult: 0.25
+  speedMult: 0.5

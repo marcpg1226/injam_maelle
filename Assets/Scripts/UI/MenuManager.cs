@@ -11,7 +11,7 @@ public class MenuManager : MonoBehaviour
         Time.timeScale = 1f;
         //TransitionManager.Instance.LoadScene(TransitionManager.GAME_SCENE);
         AudioManager.Instance.PlayMusic(GameManager.Instance.GameMusic);
-        SceneManager.LoadScene("Level1");
+        SceneManager.LoadScene("Cinematic");
         GameManager.Instance.InBetweenScenes();
     }
 

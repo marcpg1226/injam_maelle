@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public AudioClip MainMenu;
     public AudioClip Finale;
     public AudioClip GameMusic;
+    public int sceneNumber = 0;
     [SerializeField] private GameObject CanvasBetween;
     [SerializeField] private TMP_Text messageBetween;
     public float timeBetweenScenes = 2f;
@@ -40,7 +41,6 @@ public class GameManager : MonoBehaviour
 
     public void NextLevel() 
     {
-
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         if (SceneManager.GetActiveScene().buildIndex + 1 == SceneManager.sceneCountInBuildSettings - 1)
         {
@@ -52,12 +52,17 @@ public class GameManager : MonoBehaviour
 
     public void InBetweenScenes() 
     {
+        if (SceneManager.GetActiveScene().buildIndex == 0) return;
         Time.timeScale = 0;
         isTransitioning = true;
         messageBetween.text = textBetweenScenes[SceneManager.GetActiveScene().buildIndex];
         CanvasBetween.SetActive(true);
         StartCoroutine(BetweenScenesRoutine());
+        ApplyCameraSizing();
     }
+
+    private void ApplyCameraSizing() => Camera.main.gameObject.AddComponent<FixCameraSize>();
+    
 
     public void SkipBetweenScenes()
     { 
