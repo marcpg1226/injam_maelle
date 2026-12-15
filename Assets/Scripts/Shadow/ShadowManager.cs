@@ -69,6 +69,26 @@ public class ShadowManager : MonoBehaviour
 
         if (target == null || targetSprite == null)
             Debug.LogError("ShadowManager: Target or Target Sprite is not assigned.", this);
+<<<<<<< Updated upstream
+=======
+        if (anim == null)
+            Debug.LogError("ShadowManager: the shadow has no Animator.", this);
+        else if (!HasParam("Speed") || !HasParam("VerticalSpeed") || !HasParam("Spawn"))
+            Debug.LogError("ShadowManager: the Animator needs the parameters Speed (float), VerticalSpeed (float) and Spawn (trigger).", this);
+    }
+
+    private bool HasParam(string paramName)
+    {
+        foreach (AnimatorControllerParameter p in anim.parameters)
+            if (p.name == paramName) return true;
+        return false;
+    }
+
+    private void SetCollidersEnabled(bool on)
+    {
+        foreach (Collider2D c in cols)
+            if (c != null) c.enabled = on;
+>>>>>>> Stashed changes
     }
 
     private void OnZoneBroke(FakeSafeZone zone)
