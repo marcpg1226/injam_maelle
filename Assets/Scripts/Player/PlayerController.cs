@@ -8,35 +8,36 @@ using UnityEngine.Tilemaps;
 public class BasePlayer : MonoBehaviour
 {
     // -- COMPONENTS
-    private Rigidbody2D rb;
+    public Rigidbody2D rb { get; set; }
     public PlayerData data;
 
     [SerializeField] private Transform groundChecker;
 
     // -- STATE
     public bool isGround { get; private set; }
+    public float speedMult { get; set; }
     private bool isTouchingWall;
     private int wallSide;  // -1 = pared a la izquierda, 1 = pared a la derecha
     private bool isWallSliding;
     private bool canMoveOnAir = true;
     private bool isFacingRight = true;
     private float wallCoyoteCounter;
+    public bool CanPlay { get; set; } = true;
+
 
     // -- INPUT
-    private Vector2 playerMove;
+    public Vector2 PlayerMove { get; set; }
 
     public AudioClip JumpAudio;
 
     
     private Animator animator;
-    public bool CanPlay = true;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        speedMult = 1;
     }
-
-
 
     void Update() 
     {
@@ -56,27 +57,27 @@ public class BasePlayer : MonoBehaviour
         HandleWallSlide();
 
         if (canMoveOnAir)
-            CalculateMoveSpeed(playerMove);
+            CalculateMoveSpeed(PlayerMove);
     }
 
     // ---------------- INPUT ----------------
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        playerMove = context.ReadValue<Vector2>();
+        PlayerMove = context.ReadValue<Vector2>();
 
-        if (playerMove.x > 0.05f)
+        if (PlayerMove.x > 0.05f)
         {
             isFacingRight = true;
             transform.localScale = new Vector2(1, 1);
         }
 
-        else if (playerMove.x < -0.05f)
+        else if (PlayerMove.x < -0.05f)
         {
             isFacingRight = false;
             transform.localScale = new Vector2(-1, 1);
         }
-        animator.SetBool("isWalking", Mathf.Abs(playerMove.x) > 0.05f);
+        animator.SetBool("isWalking", Mathf.Abs(PlayerMove.x) > 0.05f);
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -149,7 +150,7 @@ public class BasePlayer : MonoBehaviour
 
     private void CalculateMoveSpeed(Vector2 playerInput)
     {
-        float targetSpeed = playerInput.x * data.maxSpeed;
+        float targetSpeed = playerInput.x * data.maxSpeed * speedMult;
         float speedDif = targetSpeed - rb.linearVelocity.x;
         float accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? data.acceleration : data.deceleration;
         float movement = speedDif * accelRate;
@@ -158,7 +159,7 @@ public class BasePlayer : MonoBehaviour
 
     private void HandleWallSlide()
     {
-        bool pushingTowardsWall = Mathf.Sign(playerMove.x) == wallSide && Mathf.Abs(playerMove.x) > 0.05f;
+        bool pushingTowardsWall = Mathf.Sign(PlayerMove.x) == wallSide && Mathf.Abs(PlayerMove.x) > 0.05f;
         isWallSliding = isTouchingWall && rb.linearVelocity.y < 0 && pushingTowardsWall;
 
         if (isWallSliding)
