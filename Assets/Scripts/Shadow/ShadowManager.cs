@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ShadowManager : MonoBehaviour
 {
@@ -8,42 +9,38 @@ public class ShadowManager : MonoBehaviour
         public Vector2 position;
         public bool flipX;
         public float time;
+        public float velocityY;
     }
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int VerticalSpeedHash = Animator.StringToHash("VerticalSpeed");
     private static readonly int SpawnHash = Animator.StringToHash("Spawn");
+    private Vector2 prevFramePos;
 
     [Header("Referencias")]
     public Transform target;
-    public SpriteRenderer targetSprite;   // only used to copy which way the player faces
+    public SpriteRenderer targetSprite;
     [SerializeField] private ShadowBubble bubble;
 
     [Header("Ajustes")]
-    [SerializeField] private float delaySeconds = 3f;
-    [SerializeField] private float catchUpMargin = 5;
+    [SerializeField] private float delaySeconds = 3f;     // only used for the first appearance
+    [SerializeField] private float shadowSpeed = 6f;      // keep >= player speed or it never catches up
+    [SerializeField] private float minRecordDistance = 0.02f;
 
     [Header("Spawn")]
-    [SerializeField] private float spawnDuration = 1f;   // set to the length of your Spawn clip
-
-    [Header("Chase")]
-    [SerializeField] private float chaseMultiplier = 1.5f;
-    [SerializeField] private float chaseGapSeconds = 1f;
+    [SerializeField] private float spawnDuration = 1f;
 
     private readonly Queue<Snapshot> buffer = new Queue<Snapshot>();
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private Animator anim;
     private Collider2D[] cols;
-    private int delayFrames;
-    private bool chasing;
-    private bool waitingAtSafeZone;
     private bool appeared;
     private bool spawning;
     private bool facingFlipX;
     private float spawnEndTime;
-    private float stepAccumulator;
-    private Vector2 shownPos;
+    private bool hasLastRecorded;
+    private Vector2 lastRecorded;
     public AudioClip DeatchAudio;
 
     void Awake()
@@ -56,33 +53,10 @@ public class ShadowManager : MonoBehaviour
         rb.gravityScale = 0f;
 
         cols = GetComponentsInChildren<Collider2D>(true);
-        SetCollidersEnabled(false);   // no killing while invisible
+        SetCollidersEnabled(false);
 
         sr.enabled = false;
-        if (bubble != null) bubble.Hide();
-    }
 
-    void OnEnable() => FakeSafeZone.Broke += OnZoneBroke;
-    void OnDisable() => FakeSafeZone.Broke -= OnZoneBroke;
-
-    void Start()
-    {
-        delayFrames = Mathf.RoundToInt(delaySeconds / Time.fixedDeltaTime);
-
-        if (target == null || targetSprite == null)
-            Debug.LogError("ShadowManager: Target or Target Sprite is not assigned.", this);
-
-        if (anim == null)
-            Debug.LogError("ShadowManager: the shadow has no Animator.", this);
-        else if (!HasParam("Speed") || !HasParam("VerticalSpeed") || !HasParam("Spawn"))
-            Debug.LogError("ShadowManager: the Animator needs the parameters Speed (float), VerticalSpeed (float) and Spawn (trigger).", this);
-    }
-
-    private bool HasParam(string paramName)
-    {
-        foreach (AnimatorControllerParameter p in anim.parameters)
-            if (p.name == paramName) return true;
-        return false;
     }
 
     private void SetCollidersEnabled(bool on)
@@ -91,61 +65,18 @@ public class ShadowManager : MonoBehaviour
             if (c != null) c.enabled = on;
     }
 
-    private void OnZoneBroke(FakeSafeZone zone)
-    {
-        if (!chasing) StartChase();
-    }
-
-    private void StartChase()
-    {
-        chasing = true;
-        waitingAtSafeZone = false;
-        stepAccumulator = 0f;
-        CompressStandstill();
-        appeared = true;
-        sr.enabled = true;
-        if (!spawning) SetCollidersEnabled(true);
-        if (bubble != null) bubble.Say("Found you!", 2f);
-    }
-
-    // Removes the frames where the player stood still, so the shadow doesn't replay them
-    private void CompressStandstill()
-    {
-        if (buffer.Count < 2) return;
-
-        Snapshot[] all = buffer.ToArray();
-        buffer.Clear();
-
-        Snapshot last = all[0];
-        buffer.Enqueue(last);
-        for (int i = 1; i < all.Length; i++)
-        {
-            if ((all[i].position - last.position).sqrMagnitude < 0.0004f) continue;
-            buffer.Enqueue(all[i]);
-            last = all[i];
-        }
-    }
-
     private void BeginSpawn()
     {
         spawning = true;
         spawnEndTime = Time.time + spawnDuration;
-        if (bubble != null) bubble.Hide();
         if (anim != null) anim.SetTrigger(SpawnHash);
     }
 
     void FixedUpdate()
     {
-        bool playerFlipped = targetSprite.flipX ^ (targetSprite.transform.lossyScale.x < 0f);
+        Record();
 
-        buffer.Enqueue(new Snapshot
-        {
-            position = target.position,
-            flipX = target.lossyScale.x < 0f,
-            time = Time.fixedTime
-        });
-
-        // While the spawn animation plays, the shadow stays put and harmless
+        // Spawn animation: stay put and harmless
         if (spawning)
         {
             if (Time.time < spawnEndTime) return;
@@ -153,15 +84,87 @@ public class ShadowManager : MonoBehaviour
             SetCollidersEnabled(true);
         }
 
-        Vector2 startPos = shownPos;
-        Replay();
-        UpdateAnimator((shownPos - startPos) / Time.fixedDeltaTime);
-    }
+        // First appearance: wait until the oldest snapshot is delaySeconds old
+        if (!appeared)
+        {
+            if (buffer.Count == 0) return;
+            if (Time.fixedTime - buffer.Peek().time < delaySeconds) return;
 
-    // Runs after the Animator, so a Flip X curve in a clip can't overwrite the direction
-    void LateUpdate()
+            Snapshot first = buffer.Dequeue();
+            appeared = true;
+            facingFlipX = first.flipX;
+            rb.position = first.position;
+            transform.position = first.position;
+            sr.enabled = true;
+            BeginSpawn();
+            return;
+        }
+
+        Vector2 startPos = rb.position;
+        Vector2 newPos = FollowPath(startPos);
+
+        rb.MovePosition(newPos);
+        UpdateAnimator((newPos - startPos) / Time.fixedDeltaTime);
+    }
+    private void LateUpdate()
     {
         if (sr.enabled) sr.flipX = facingFlipX;
+    }
+
+    // Only stores a waypoint when the player has actually moved,
+    // so standing still doesn't fill the queue with duplicates
+    private void Record()
+    {
+        Vector2 p = target.position;
+        bool playerFlipped = targetSprite.flipX ^ (targetSprite.transform.lossyScale.x < 0f);
+
+        // vertical speed measured frame to frame, not between stored waypoints
+        float velocityY = Mathf.Abs(p.y - prevFramePos.y) / Time.fixedDeltaTime;
+        prevFramePos = p;
+
+        if (hasLastRecorded && (p - lastRecorded).sqrMagnitude < minRecordDistance * minRecordDistance)
+            return;
+
+        hasLastRecorded = true;
+        lastRecorded = p;
+        buffer.Enqueue(new Snapshot
+        {
+            position = p,
+            flipX = playerFlipped,
+            time = Time.fixedTime,
+            velocityY = velocityY
+        });
+    }
+
+    // X advances at shadowSpeed, Y at the speed the player had, so gravity is preserved
+    private Vector2 FollowPath(Vector2 pos)
+    {
+        float timeLeft = Time.fixedDeltaTime;
+
+        while (timeLeft > 0f && buffer.Count > 0)
+        {
+            Snapshot s = buffer.Peek();
+            float dx = Mathf.Abs(s.position.x - pos.x);
+            float dy = Mathf.Abs(s.position.y - pos.y);
+
+            float timeX = dx / shadowSpeed;
+            float timeY = s.velocityY > 0.01f ? dy / s.velocityY : 0f;
+            float need = Mathf.Max(timeX, timeY);
+
+            if (need <= timeLeft)
+            {
+                pos = s.position;
+                timeLeft -= need;
+                facingFlipX = s.flipX;
+                buffer.Dequeue();
+            }
+            else
+            {
+                pos = Vector2.Lerp(pos, s.position, timeLeft / need);
+                timeLeft = 0f;
+            }
+        }
+        return pos;
     }
 
     private void UpdateAnimator(Vector2 velocity)
@@ -171,122 +174,6 @@ public class ShadowManager : MonoBehaviour
         anim.SetFloat(VerticalSpeedHash, velocity.y);
     }
 
-    private void Replay()
-    {
-        if (chasing)
-            stepAccumulator += chaseMultiplier;
-        else
-            stepAccumulator += buffer.Count > delayFrames + catchUpMargin ? 2 : 1;
-
-        int steps = Mathf.FloorToInt(stepAccumulator);
-        stepAccumulator -= steps;
-
-        for (int i = 0; i < steps; i++)
-        {
-            if (buffer.Count == 0) break;
-            if (!chasing && buffer.Count <= delayFrames) break;
-
-            Snapshot s = buffer.Peek();
-
-            if (!chasing)
-            {
-                bool blocked = IsBlocked(s.position, out float progress, out bool fakeBlocked);
-
-                if (chasing)
-                {
-                    // a fake zone broke just now and the buffer was compressed
-                    if (buffer.Count == 0) return;
-                    s = buffer.Peek();
-                }
-                else if (blocked)
-                {
-                    if (bubble != null)
-                    {
-                        if (fakeBlocked && appeared) bubble.SetProgress(progress);
-                        else bubble.Hide();   // real zones show no text
-                    }
-                    return;   // frozen outside the barrier
-                }
-            }
-
-            if (chasing)
-            {
-                if (Time.fixedTime - s.time < chaseGapSeconds) return;   // stay a bit behind
-
-                if (IsInRealZone(s.position))
-                {
-                    waitingAtSafeZone = true;
-                    return;   // wait at the edge of a real safe zone
-                }
-
-                if (waitingAtSafeZone)
-                {
-                    waitingAtSafeZone = false;
-                    CompressStandstill();
-                    if (buffer.Count == 0) return;
-                    s = buffer.Peek();
-                    if (Time.fixedTime - s.time < chaseGapSeconds) return;
-                }
-            }
-
-            buffer.Dequeue();
-            Debug.Log("facing flip: " + s.flipX);
-            facingFlipX = s.flipX;
-            shownPos = s.position;
-
-            if (!appeared)
-            {
-                // First appearance: teleport there, play the spawn animation
-                appeared = true;
-                rb.position = s.position;
-                transform.position = s.position;
-                sr.enabled = true;
-                BeginSpawn();
-                return;
-            }
-
-            rb.MovePosition(s.position);
-            sr.enabled = true;
-            SetCollidersEnabled(true);
-
-            if (!chasing && bubble != null) bubble.Hide();
-        }
-    }
-
-    private bool IsInRealZone(Vector2 pos)
-    {
-        foreach (SafeZone zone in SafeZone.All)
-            if (zone.PlayerInside && zone.Contains(pos)) return true;
-        return false;
-    }
-
-    private bool IsBlocked(Vector2 pos, out float progress, out bool fakeBlocked)
-    {
-        bool blocked = false;
-        fakeBlocked = false;
-        progress = 0f;
-
-        foreach (FakeSafeZone zone in FakeSafeZone.All)
-        {
-            if (!zone.IsBroken && zone.PlayerInside && zone.Contains(pos))
-            {
-                blocked = true;
-                fakeBlocked = true;
-                zone.ShadowWaiting(Time.fixedDeltaTime);
-                progress = Mathf.Max(progress, zone.Progress);
-            }
-            else
-            {
-                zone.ShadowNotWaiting();
-            }
-        }
-
-        foreach (SafeZone zone in SafeZone.All)
-            if (zone.PlayerInside && zone.Contains(pos)) blocked = true;
-
-        return blocked;
-    }
-
     void OnTriggerEnter2D(Collider2D other) => TryKill(other);
     void OnTriggerStay2D(Collider2D other) => TryKill(other);
 
@@ -294,11 +181,6 @@ public class ShadowManager : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
         if (!sr.enabled || spawning) return;
-        if (PlayerProtection.Instance != null && PlayerProtection.Instance.IsProtected) return;
-
-        Debug.Log("Shadow kill! shadow pos " + transform.position +
-                  ", visible: " + sr.enabled +
-                  ", time since load: " + Time.timeSinceLevelLoad);
 
         AudioManager.Instance.PlaySFX(DeatchAudio, 1, true);
         GameManager.Instance.RestartLevel();
