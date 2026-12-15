@@ -1675,11 +1675,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
-  m_ReferencePixelsPerUnit: 100
+  m_ReferencePixelsPerUnit: 16
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1806,6 +1806,7 @@ GameObject:
   - component: {fileID: 1465827457}
   - component: {fileID: 1465827456}
   - component: {fileID: 1465827459}
+  - component: {fileID: 1465827460}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1931,6 +1932,18 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1465827460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465827455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 335923e6c818a0a45a18d5907d457a29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FixCameraSize
 --- !u!1 &1499044355
 GameObject:
   m_ObjectHideFlags: 0
@@ -3274,6 +3287,18 @@ PrefabInstance:
     - target: {fileID: 2444928889847223663, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
       propertyPath: m_VerticalAlignment
       value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501779594427253513, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501779594427253513, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 3501779594427253513, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
+      propertyPath: m_ReferencePixelsPerUnit
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 4196309533037656703, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
       propertyPath: timeBetweenScenes
