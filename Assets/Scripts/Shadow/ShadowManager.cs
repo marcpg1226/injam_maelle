@@ -20,8 +20,7 @@ public class ShadowManager : MonoBehaviour
     [Header("Referencias")]
     public Transform target;
     public SpriteRenderer targetSprite;
-    [SerializeField] private ShadowBubble bubble;
-
+ 
     [Header("Ajustes")]
     [SerializeField] private float delaySeconds = 3f;     // only used for the first appearance
     [SerializeField] private float shadowSpeed = 6f;      // keep >= player speed or it never catches up
