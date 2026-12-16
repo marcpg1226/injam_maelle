@@ -6,6 +6,13 @@ public class FoodManger : MonoBehaviour
 {
     public AudioClip foodClip;
     [SerializeField] private TypeOfFood data;
+    private SpriteRenderer sprite;
+
+    void Start() 
+    { 
+        sprite = GetComponent<SpriteRenderer>();
+        sprite.sprite = data.sprite;
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

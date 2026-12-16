@@ -8,10 +8,16 @@ public class Potar : MonoBehaviour
     private Animator animator;
     private GameObject panel;
 
+
+    private void Awake()
+    {
+        DontDestroyOnLoad(this);
+    }
     void Start() 
     { 
         animator = transform.GetChild(0).gameObject.GetComponent<Animator>();
         panel = transform.GetChild(0).gameObject;
+        panel.SetActive(false);
     }
 
     void OnEnable() => GameEvents.OnPotar += StartPotar;
@@ -22,8 +28,5 @@ public class Potar : MonoBehaviour
         panel.SetActive(true);
     }
 
-    public void HideFadeOut() 
-    {
-        gameObject.SetActive(false);
-    }
+    
 }

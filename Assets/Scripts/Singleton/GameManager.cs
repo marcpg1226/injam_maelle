@@ -100,7 +100,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator PotarMoment() 
     {
         Time.timeScale = 0;
-        yield return new WaitForSeconds(potarSeconds);
+        yield return new WaitForSecondsRealtime(potarSeconds);
         Time.timeScale = 1;
+        RestartLevel();
     }
 }
