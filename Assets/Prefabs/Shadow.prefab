@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 2785725761602289551}
   - component: {fileID: 5070283847534203549}
   - component: {fileID: 6625509085566307486}
-  - component: {fileID: 7236806546085021754}
+  - component: {fileID: 5759791778814548811}
   m_Layer: 0
   m_Name: Shadow
   m_TagString: Untagged
@@ -118,7 +118,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1317074581900679601, guid: 1912db6ceb015264488a8ef1ab61509d, type: 3}
+  m_Sprite: {fileID: 8880989440007667445, guid: de63591d188b4884aa97cc19fda2d61c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -212,7 +212,7 @@ MonoBehaviour:
   minRecordDistance: 0.02
   spawnDuration: 1
   DeatchAudio: {fileID: 8300000, guid: 438d5b59906dfbe47ba498ca02b2a494, type: 3}
---- !u!95 &7236806546085021754
+--- !u!95 &5759791778814548811
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
