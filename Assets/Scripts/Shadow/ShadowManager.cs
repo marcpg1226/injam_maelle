@@ -182,6 +182,7 @@ public class ShadowManager : MonoBehaviour
         if (!sr.enabled || spawning) return;
 
         AudioManager.Instance.PlaySFX(DeatchAudio, 1, true);
-        GameManager.Instance.RestartLevel();
+        //GameManager.Instance.RestartLevel();
+        GameEvents.Potar();
     }
 }
