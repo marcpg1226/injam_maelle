@@ -10,7 +10,8 @@ public class PinchoManager : MonoBehaviour
         if (collision.CompareTag("Player")) 
         {
             AudioManager.Instance.PlaySFX(pinchoClip);
-            GameManager.Instance.RestartLevel();
+            GameEvents.Potar();
+            //GameManager.Instance.RestartLevel();
         }
     }
 }

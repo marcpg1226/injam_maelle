@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public AudioClip Finale;
     public AudioClip GameMusic;
     public int sceneNumber = 0;
+    public float potarSeconds = 1;
     [SerializeField] private GameObject CanvasBetween;
     [SerializeField] private TMP_Text messageBetween;
     public float timeBetweenScenes = 2f;
@@ -38,6 +39,16 @@ public class GameManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Menu") AudioManager.Instance.PlayMusic(MainMenu);
     }
+    private void OnEnable()
+    {
+        GameEvents.OnPotar += InPotarMoment;
+    }
+    private void OnDisable()
+    {
+        GameEvents.OnPotar -= InPotarMoment;
+    }
+
+    void InPotarMoment() => StartCoroutine(PotarMoment());
 
     public void NextLevel() 
     {
@@ -84,5 +95,12 @@ public class GameManager : MonoBehaviour
         CanvasBetween.SetActive(false);
         Time.timeScale = 1;
         isTransitioning = false;
+    }
+
+    private IEnumerator PotarMoment() 
+    {
+        Time.timeScale = 0;
+        yield return new WaitForSeconds(potarSeconds);
+        Time.timeScale = 1;
     }
 }
