@@ -3528,6 +3528,10 @@ PrefabInstance:
       value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 4196309533037656703, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
+      propertyPath: potarSeconds
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4196309533037656703, guid: 1b5b90864a0d7fa4ba0b5b08f8ad77de, type: 3}
       propertyPath: timeBetweenScenes
       value: 50
       objectReference: {fileID: 0}
