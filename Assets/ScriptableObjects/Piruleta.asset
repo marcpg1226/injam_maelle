@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7eea9c55790e89a4c93b9f60d7e6239a, type: 3}
-  m_Name: Corn
+  m_Name: Piruleta
   m_EditorClassIdentifier: Assembly-CSharp::TypeOfFood
-  sprite: {fileID: 0}
+  sprite: {fileID: 1941571355, guid: ab2739c72f24d05499e79c9ca81cac7a, type: 3}
   stunSeconds: 2
-  speedMult: 0.5
+  speedMult: 0.4
