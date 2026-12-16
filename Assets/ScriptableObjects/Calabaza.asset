@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eea9c55790e89a4c93b9f60d7e6239a, type: 3}
+  m_Name: Calabaza
+  m_EditorClassIdentifier: Assembly-CSharp::TypeOfFood
+  sprite: {fileID: -6613294396823245298, guid: ab2739c72f24d05499e79c9ca81cac7a, type: 3}
+  stunSeconds: 3
+  speedMult: 0.3
