@@ -31,6 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8534844120793800625}
+  - {fileID: 4984273280550000643}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4196309533037656703
@@ -50,17 +51,19 @@ MonoBehaviour:
   MainMenu: {fileID: 8300000, guid: a454745f363ba004685558c2b2b840d2, type: 3}
   Finale: {fileID: 8300000, guid: 804dae8762914214584b21263a36ffb0, type: 3}
   GameMusic: {fileID: 8300000, guid: 86b35c2b6ca0e864b982b3201dfd4fe4, type: 3}
+  sceneNumber: 0
+  potarSeconds: 0.7
   CanvasBetween: {fileID: 2118096133927446801}
   messageBetween: {fileID: 2444928889847223663}
-  timeBetweenScenes: 20
+  timeBetweenScenes: 50
   isTransitioning: 0
   textBetweenScenes:
-  - 'Loneliness is unwanted, yet it has spread through our society in recent years, especially among young people. Now you will live a story of loneliness: a story of escapism, social incomprehension, constant suffering, a heavy burden, a distorted mind... The worst part is not being alone when you are alone, but also being alone when you are surrounded by people.'
-  - "Ironic, isn\u2019t it? Feeling alone while surrounded by people. Feeling like the black sheep of an enormous flock. You simply lack a place where you are truly accepted, where the people around you actively try to keep you from wanting to interact with them. A place where you feel socially incompetent, that hurts your mind [], that makes you believe the outside world is like hell []. School is a good example: what better place to feel isolated, if your goal is for nobody to see you as better than them or to marginalize you socially for any reason?"
-  - "Thinking that nobody around you would think you worth wasting even a drop of their saliva on, since you are someone incapable of interacting with the world around you. Thinking \u201CI\u2019m sure he hates me,\u201D thinking that whoever looks at you is judging you, feeling that you just know it. This thought is like a shadow: it follows you everywhere and suffocates you in front of anyone."
-  - A thought that makes you think the worst of yourself and distorts your perception of every social interaction. It turns the people around you into tiny judges of who you are, punishing you simply by being present, and makes you live in a hell created by your own mind.
-  - We spend our whole lives running from this thought. Running from every social interaction. Running from our surroundings. Running to our comfort zone, our sanctuary, where there is nobody around you and nobody to prejudge you... Yet reaching your sanctuary feels like an obstacle course full of setbacks, all while you fight your own mind and its tricks.
-  - But what would happen if... there were a person who, when keeping you company, made you feel like it was a good experience and not a judgment? What would happen if a person could make that shadow that follows you disappear? A person who cleared your mind, who restored your perception of the world to normal, who gave the color back to your life.
+  - "\u201CUnwanted loneliness has spread through our society like wildfire in recent years, especially among young people.\u201D \\n\\n \u201CNow you will live a story of loneliness. A story of escapism, of social misunderstanding, of constant suffering, of a heavy burden, of a distorted mind...\u201D \\n\\n \u201CAnd what better time than Halloween season for your personal demons to come to life.\u201D \\n\\n Oct 27, 202X \u2013 New message from (?): \\n\\n \u201COn Halloween night they say pumpkins scare away evil spirits, so they\u2019ll guide you on your way, step by step. And remember, don\u2019t stop running (WASD) until you reach a safe place. Climb up the walls if you have to (jump with Tab against a wall). You\u2019ve got this, I believe in you (smiley emoji)\u201D \\n\\n #%\xBF?! \\n\\n \u201CI bet you can\u2019t even follow instructions this simple. You won\u2019t even be able to take one step before your mind freezes you in place.\u201D  "
+  - "\u201CThe worst part is that it doesn\u2019t only happen when you\u2019re alone, it\u2019s also there when you\u2019re surrounded by people.\u201D \\n\\n \u201CIronic, isn\u2019t it? Feeling lonely in a crowd. Feeling like the black sheep of a huge flock.\u201D \\n\\n \u201CTo think that nobody around you would think it worth wasting a single breath on getting to know a being who can\u2019t even interact with the world around it.\u201D \\n\\n \u201CThinking \u2018I bet they hate me,\u2019 thinking that whoever is looking at you is already judging you. Without you even knowing it.\u201D \\n\\n Oct 28, 202X \u2013 New message from (someone who surely judges me like everyone else?): \\n \u201CNobody judges and hates another person for no reason. You\u2019re no exception. In fact, there are people who love you, who will always be by your side. Like me.\u201D \\n\\n #%\xBF?! \\n \u201CThey don\u2019t hate you?! All it takes is one look at that disgusted face you wear to make someone\u2019s skin crawl. And what nonsense is that about someone loving you? Oh, please\u2026 I bet they only say that so the wound cuts even deeper later on.\u201D "
+  - "\u201CAll it takes is one place where you\u2019re truly not accepted. Where the people around you actively make sure you never want to interact with anyone.\u201D \\n\\n \u201CA place where you feel socially incompetent, one that hurts your mind. A place that makes you believe the outside world is just like that.\u201D \\n\\n \u201CSchool, for example, is a good illustration. What better place to feel isolated, when you can be the target of kids with nothing better to do than shut you out socially over anything at all.\u201D \\n\\n Oct 29, 202X \u2013 New message from (another one trying to trick me?): \\n \u201CIf only school weren\u2019t hell for you. If only your classmates didn\u2019t treat you like a punching bag. If only you didn\u2019t grow up with that hell following you everywhere.\u201D \\n\\n #%\xBF?! \\n \u201COf course that hell is your whole reality. It\u2019s just that the dump you call school is the only place where people do you the favor of showing you the scum you are to humanity.\u201D "
+  - "\u201CWe spend our whole lives running from this thought. Running from every social interaction. Running from our surroundings.\u201D \\n\\n \u201CRunning to our comfort zone. Our sanctuary. With no one around you. With no one to prejudge you...\u201D \\n\\n \u201CReaching your sanctuary feels like an obstacle course run against the clock. All while you fight with your own mind and its tricks.\u201D \\n\\n Oct 30, 202X \u2013 New message from (someone who understands me?): \\n \u201CWhenever you leave that hell, you run. You run without looking back. You escape from the world. Until you get home. Your sanctuary, free from stares, from thoughts, from that voice, that shadow\u2026 The place that looks like a prison to everyone else.\u201D \\n\\n #%\xBF?! \\n \u201CRun away. Run away all you want. Take refuge in your sanctuary, which is as much your prison as it is mine. But you\u2019ll never change your reality, because you\u2019re a damn cow-...\u201D \\n\\n You:  \\n \u201C(What\u2019s happening? My mind feels a little calmer, even if only slightly\u2026)\u201D "
+  - "\u201CThat thought is like a shadow, a thought that follows you wherever you go and chokes you in front of anyone.\u201D \\n\\n \u201CA thought that makes you think the worst of yourself, that distorts your perception of every social interaction.\u201D \\n\\n \u201CThat turns the people around you into judging demons. That punish you just by being there. That make you live in a hell of your own mind\u2019s making.\u201D \\n\\n Oct 31, 202X \u2013 New message from (someone who cares about me?): \\n \u201CI can\u2019t even imagine the burden you carry day after day. It must feel like a ghost haunting you wherever you go. If only I could lighten it a little.\u201D \\n\\n #%\xBF?! \\n \u201CA heavy burden, she says. Your burden doesn\u2019t even compare to the one carried by the people who share the same air with-...\u201D \\n\\n You: "
+  - "\u201CBut what if... what if there was just one person who genuinely made you feel understood?\u201D \\n\\n \u201CA person whose company felt like a good experience and not a judgment.\u201D \\n\\n \u201CWhat if... one person could make that shadow chasing you disappear...\u201D \\n\\n \u201CA person who cleared your mind, who gave you back a normal view of the world. Who brought the color back to your life.\u201D \\n\\n Nov 1, 202X \u2013 New message from (a person I love): \\n \u201CYou\u2019ve always mattered to me. I\u2019ve always tried to care about you. I\u2019ve always tried to understand you. You\u2019ve always meant the world to me. I\u2019ve always loved you. But what about you? Have I been there enough in your life?\u201D \\n\\n #%\xBF?! \u2026 \\n\\n You:  \\n \u201C(Now I remember. I remember that I always had someone who cared about me, who understood me. But my demons had made me forget.)\u201D "
 --- !u!1 &2118096133927446801
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,7 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
-  m_ReferencePixelsPerUnit: 100
+  m_ReferencePixelsPerUnit: 16
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
@@ -312,8 +315,8 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1500, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_SizeDelta: {x: 1500, y: 100}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &8016743990387911280
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -369,15 +372,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -551,3 +554,185 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1001 &3168756663261788850
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9114696754249756612}
+    m_Modifications:
+    - target: {fileID: 2958262985454349539, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262987206614837, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3859336324316773513, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: hasTransferredLegacyMapping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7262066351540048079, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_Name
+      value: Dialogue System
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -27.8947
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -15.083831
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925107869966, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020628925673895293, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2055773894845473703}
+  m_SourcePrefab: {fileID: 100100000, guid: 52571f68872914e24837210513edea1d, type: 3}
+--- !u!1 &2195138221593544250 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3859336324316773512, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 3168756663261788850}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2055773894845473703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2195138221593544250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad15240c88dde41159620e5f27277386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.LineAdvancerInput.KeyCodes
+  lineAdvancer: {fileID: 2195138221593544251}
+  hurryUpLineKeyCode: 32
+  nextLineKeyCode: 27
+  hurryUpOptionsKeyCode: 32
+  cancelDialogueKeyCode: 0
+--- !u!114 &2195138221593544251 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3859336324316773513, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 3168756663261788850}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2195138221593544250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61503eb6a998a4af68e0dcbec4aad8cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &4984273280550000643 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7985477256237130417, guid: 52571f68872914e24837210513edea1d, type: 3}
+  m_PrefabInstance: {fileID: 3168756663261788850}
+  m_PrefabAsset: {fileID: 0}
