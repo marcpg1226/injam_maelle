@@ -4,15 +4,18 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using Yarn.Unity;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    public DialogueRunner dialogueRunner; 
     public GameObject playerPrefab;
     public GameObject shadowPrefab;
     public AudioClip MainMenu;
     public AudioClip Finale;
     public AudioClip GameMusic;
+    public AudioClip LevelFinalMusic;
     public int sceneNumber = 0;
     public float potarSeconds = 1;
     [SerializeField] private GameObject CanvasBetween;
@@ -20,6 +23,7 @@ public class GameManager : MonoBehaviour
     public float timeBetweenScenes = 2f;
     public bool isTransitioning = false;
     public string[] textBetweenScenes = {"PlaceHolder1", "PlaceHolder2", "PlaceHolder3", "PlaceHolder4"};
+    public string[] dialogueNames = { "Dialog_1", "Dialog_2", "Dialog_3", "Dialog_4" };
 
 
     private void Awake()
@@ -53,6 +57,11 @@ public class GameManager : MonoBehaviour
     public void NextLevel() 
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        if (SceneManager.GetActiveScene().buildIndex + 1 == SceneManager.sceneCountInBuildSettings - 2)
+        {
+            AudioManager.Instance.PlayMusic(LevelFinalMusic, true, 0.5f);
+            return;
+        }
         if (SceneManager.GetActiveScene().buildIndex + 1 == SceneManager.sceneCountInBuildSettings - 1)
         {
             AudioManager.Instance.PlayMusic(Finale, true, 0.5f);
