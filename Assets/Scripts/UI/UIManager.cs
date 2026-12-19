@@ -18,7 +18,7 @@ public class UIManager : MonoBehaviour
         if (Instance != null)
         {
             Destroy(gameObject);
-
+            return;                 
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
@@ -50,6 +50,7 @@ public class UIManager : MonoBehaviour
     {
         if (m_isOpen)
         {
+            if (isRebinding) return;  
             CloseMenu();
         }
         else

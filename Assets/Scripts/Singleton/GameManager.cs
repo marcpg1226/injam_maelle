@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        if (dialogueRunner == null) dialogueRunner = GetComponentInChildren<DialogueRunner>(true);
     }
 
     void Start() 
@@ -70,15 +71,59 @@ public class GameManager : MonoBehaviour
         InBetweenScenes();
     }
 
-    public void InBetweenScenes() 
+    public void InBetweenScenes()
     {
         if (SceneManager.GetActiveScene().buildIndex == 0) return;
+
+        int finished = SceneManager.GetActiveScene().buildIndex;   // escena que acabas de terminar
+        string node = (finished < dialogueNames.Length) ? dialogueNames[finished] : null;
+
+        // Si hay diálogo Yarn para este paso, se usa en lugar del texto del canvas
+        if (!string.IsNullOrEmpty(node) && dialogueRunner != null && dialogueRunner.YarnProject != null)
+        {
+            StartCoroutine(BetweenDialogueRoutine(node));
+            ApplyCameraSizing();
+            return;
+        }
+
+        // Comportamiento original
         Time.timeScale = 0;
         isTransitioning = true;
-        messageBetween.text = textBetweenScenes[SceneManager.GetActiveScene().buildIndex];
+        messageBetween.text = textBetweenScenes[finished];
         CanvasBetween.SetActive(true);
         StartCoroutine(BetweenScenesRoutine());
         ApplyCameraSizing();
+    }
+
+    private IEnumerator BetweenDialogueRoutine(string node)
+    {
+        Time.timeScale = 0;                       // el juego se congela mientras hablan
+        CinematicManager.DialogueActive = true;   // bloquea salto y pausa del jugador
+
+        bool started = false;
+        try
+        {
+            dialogueRunner.StartDialogue(node);
+            started = true;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"GameManager: no se pudo iniciar el nodo '{node}': {e.Message}");
+        }
+
+        if (started)
+        {
+            float wait = 0f;
+            while (!dialogueRunner.IsDialogueRunning && wait < 1f)
+            {
+                wait += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            while (dialogueRunner.IsDialogueRunning) yield return null;
+        }
+
+        CinematicManager.DialogueActive = false;
+        Time.timeScale = 1;
     }
 
     private void ApplyCameraSizing() => Camera.main.gameObject.AddComponent<FixCameraSize>();

@@ -3,9 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
-
     public static PauseManager Instance { get; private set; }
-    public bool IsPaused { get; private set; } = true;
+    public bool IsPaused { get; private set; } = false;
 
     void Awake()
     {
@@ -20,42 +19,45 @@ public class PauseManager : MonoBehaviour
 
     public void TogglePause()
     {
-        IsPaused = !IsPaused;
         if (IsPaused) Resume();
         else Pause();
     }
 
-    public void KeyBind() 
-    { 
+    public void KeyBind()
+    {
         UIManager.Instance.OnMenuButton();
     }
 
-    public void Pause() 
+    public void Pause()
     {
+        IsPaused = true;
         Time.timeScale = 0f;
         transform.GetChild(0).gameObject.SetActive(true);
     }
 
     public void Resume()
     {
+        // Si el panel de controles quedó abierto, ciérralo
+        if (UIManager.Instance != null && UIManager.Instance.m_isOpen)
+            UIManager.Instance.OnMenuButton();
+
+        IsPaused = false;
         Time.timeScale = 1f;
         transform.GetChild(0).gameObject.SetActive(false);
     }
 
     public void LoadMenuScene()
     {
-        Time.timeScale = 1f;
-        //TransitionManager.Instance.LoadScene(TransitionManager.MAIN_MENU_SCENE);
-        transform.GetChild(0).gameObject.SetActive(false);
+        Resume();
         AudioManager.Instance.PlayMusic(GameManager.Instance.MainMenu);
         SceneManager.LoadScene("Menu");
     }
 
     public void RestartScene()
     {
-        transform.GetChild(0).gameObject.SetActive(false);
+        Resume();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        Time.timeScale = 1f;
     }
+
     public void ExitGame() => Application.Quit();
 }
